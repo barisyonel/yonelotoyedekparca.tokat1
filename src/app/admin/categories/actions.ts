@@ -4,31 +4,6 @@ import CategoriesRepository from '@/lib/repositories/CategoriesRepository';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { CACHE_TAGS } from '@/lib/cache';
 
-// GET - All categories
-export async function getCategories() {
-  try {
-    const categories = await CategoriesRepository.findAll();
-    return { success: true, data: categories };
-  } catch (error) {
-    console.error('Kategoriler getirme hatası:', error);
-    return { success: false, error: 'Kategoriler getirilemedi' };
-  }
-}
-
-// GET - Single category
-export async function getCategory(id: number) {
-  try {
-    const category = await CategoriesRepository.findById(id);
-    if (!category) {
-      return { success: false, error: 'Kategori bulunamadı' };
-    }
-    return { success: true, data: category };
-  } catch (error) {
-    console.error('Kategori getirme hatası:', error);
-    return { success: false, error: 'Kategori getirilemedi' };
-  }
-}
-
 // POST - Create category
 export async function createCategory(formData: FormData) {
   try {

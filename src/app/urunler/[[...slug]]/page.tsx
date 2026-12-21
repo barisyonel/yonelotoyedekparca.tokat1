@@ -1,12 +1,13 @@
 import { Suspense } from 'react';
 import nextDynamic from 'next/dynamic';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Breadcrumb from '@/components/Breadcrumb';
 import ProductsHeader from '@/app/products/ProductsHeader';
 import { Metadata } from 'next';
 import { fetchUrunlerPageData } from '@/lib/catalog/fetchUrunlerPage';
 import { buildUrunlerMetadata } from '@/lib/catalog/buildUrunlerMetadata';
 import { getCategoryPathFromSlug, buildUrunlerUrl } from '@/lib/utils/urunlerUrls';
-import { generateCategoryPagePath } from '@/lib/utils/categoryUrls';
+import { generateCategoryPagePath, getCanonicalCategoryPath } from '@/lib/utils/categoryUrls';
 import CategoriesRepository from '@/lib/repositories/CategoriesRepository';
 import type { PlainCategory, PlainProduct } from '@/lib/serializeDb';
 import ProductsPageSlider from '@/app/urunler/ProductsPageSlider';
@@ -77,6 +78,32 @@ function buildCatalogBreadcrumbs(
   return [{ label: 'Ürünler' }];
 }
 
+function decodeSegments(slug?: string[]): string {
+  return getCategoryPathFromSlug(slug)
+    .split('/')
+    .map((segment) => {
+      try {
+        return decodeURIComponent(segment);
+      } catch {
+        return segment;
+      }
+    })
+    .join('/');
+}
+
+function buildQueryString(searchParams: PageProps['searchParams']): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(searchParams)) {
+    if (Array.isArray(value)) {
+      value.forEach((v) => query.append(key, v));
+    } else if (value !== undefined) {
+      query.set(key, value);
+    }
+  }
+  const text = query.toString();
+  return text ? `?${text}` : '';
+}
+
 export default async function UrunlerPage({ params, searchParams }: PageProps) {
   const pageRaw = Array.isArray(searchParams.page) ? searchParams.page[0] : searchParams.page;
   const searchRaw = Array.isArray(searchParams.search) ? searchParams.search[0] : searchParams.search;
@@ -92,28 +119,41 @@ export default async function UrunlerPage({ params, searchParams }: PageProps) {
   const limit = Number.isNaN(limitParsed) || limitParsed < 1 ? 12 : limitParsed;
   const categoryPath = getCategoryPathFromSlug(params.slug);
 
-  let categories: PlainCategory[] = [];
-  let products: PlainProduct[] = [];
-  let total = 0;
-  let activeCategory: PlainCategory | null = null;
-  let parentCategory: PlainCategory | null = null;
+  // Veritabanı hatası yakalanmaz: boş "200" sayfa yerine hata sayfası dönsün
+  // (Google boş sayfayı dizine eklemez / mevcut sayfayı düşürmez).
+  const {
+    categories,
+    products,
+    total,
+    activeCategory,
+    parentCategory,
+  }: {
+    categories: PlainCategory[];
+    products: PlainProduct[];
+    total: number;
+    activeCategory: PlainCategory | null;
+    parentCategory: PlainCategory | null;
+  } = await fetchUrunlerPageData({
+    slug: params.slug,
+    page,
+    limit,
+    search,
+    sort,
+  });
 
-  try {
-    const data = await fetchUrunlerPageData({
-      slug: params.slug,
-      page,
-      limit,
-      search,
-      sort,
-    });
-    categories = data.categories;
-    products = data.products;
-    total = data.total;
-    activeCategory = data.activeCategory;
-    parentCategory = data.parentCategory;
-  } catch (error) {
-    console.error('Ürünler sayfası verisi çekilemedi:', error);
+  if (categoryPath) {
+    // Bilinmeyen kategori → gerçek 404 (soft-404 / "tarandı, dizine eklenmedi" üretmesin)
+    const canonicalPath = getCanonicalCategoryPath(activeCategory, parentCategory);
+    if (!canonicalPath) notFound();
+
+    // Takma ad / eksik / fazla segmentli URL → tek canonical adrese 308
+    if (decodeSegments(params.slug) !== canonicalPath) {
+      permanentRedirect(`/urunler/${canonicalPath}${buildQueryString(searchParams)}`);
+    }
   }
+
+  // Son sayfadan sonraki sayfa numaraları boş içerik döner → 404
+  if (page > 1 && products.length === 0) notFound();
 
   const totalPages = Math.ceil(total / limit);
   const breadcrumbItems = buildCatalogBreadcrumbs(activeCategory, parentCategory);

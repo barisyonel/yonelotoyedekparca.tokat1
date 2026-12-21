@@ -4,37 +4,6 @@ import ProductsRepository from '@/lib/repositories/ProductsRepository';
 import { revalidatePath } from 'next/cache';
 import { revalidateProducts } from '@/lib/cache';
 
-// GET - All products (with pagination and filters)
-export async function getProducts(params?: {
-  page?: number;
-  limit?: number;
-  search?: string;
-  categoryId?: number;
-  subCategory?: string;
-}) {
-  try {
-    const result = await ProductsRepository.findAll(params);
-    return { success: true, data: result };
-  } catch (error) {
-    console.error('Products getirme hatası:', error);
-    return { success: false, error: 'Ürünler getirilemedi' };
-  }
-}
-
-// GET - Single product
-export async function getProduct(id: number) {
-  try {
-    const product = await ProductsRepository.findById(id);
-    if (!product) {
-      return { success: false, error: 'Ürün bulunamadı' };
-    }
-    return { success: true, data: product };
-  } catch (error) {
-    console.error('Ürün getirme hatası:', error);
-    return { success: false, error: 'Ürün getirilemedi' };
-  }
-}
-
 // POST - Create product
 export async function createProduct(formData: FormData) {
   try {

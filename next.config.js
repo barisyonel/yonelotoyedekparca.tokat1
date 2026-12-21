@@ -176,6 +176,17 @@ const nextConfig = {
         destination: '/urunler/urun/:path*',
         permanent: true,
       },
+      // /about ve /contact iç rota adları: canonical Türkçe adrese 308 (kopya içerik olmasın)
+      {
+        source: '/about',
+        destination: '/hakkimizda',
+        permanent: true,
+      },
+      {
+        source: '/contact',
+        destination: '/iletisim',
+        permanent: true,
+      },
       // Query parametreli blog kategori sayfalarını noindex için redirect et
       {
         source: '/blog',

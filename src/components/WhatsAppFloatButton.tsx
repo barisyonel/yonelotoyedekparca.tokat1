@@ -26,6 +26,8 @@ export default function WhatsAppFloatButton() {
         target="_blank"
         rel="noopener noreferrer"
         sx={{
+          // Mobilde alttaki sabit "Ara / WhatsApp" çubuğu kullanılır
+          display: { xs: 'none', md: 'inline-flex' },
           position: 'fixed',
           bottom: 20,
           right: 20,

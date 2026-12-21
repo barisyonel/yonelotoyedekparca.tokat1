@@ -14,7 +14,7 @@ const DEFAULT_LINK = '/urunler';
 const DEFAULT_CTA = 'Ürünleri İncele';
 
 /** Başlık/alt başlıktan katalog yolu tahmin et */
-export function inferCatalogPathFromSliderText(text: string): string | null {
+function inferCatalogPathFromSliderText(text: string): string | null {
   const t = text.toLocaleLowerCase('tr-TR');
 
   if (t.includes('mutlu') || t.includes('akü') || t.includes('aku')) {

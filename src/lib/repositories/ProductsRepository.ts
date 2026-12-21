@@ -230,6 +230,32 @@ class ProductsRepository {
     )();
   }
 
+  // GET - Aynı (alt) kategoriden benzer ürünler (ürün detay sayfası iç linkleme)
+  static async findRelatedCached(id: number, limit = 6): Promise<PlainProduct[]> {
+    return unstable_cache(
+      async () => {
+        const product = await ProductsRepository.findById(id);
+        const categoryId = product?.SubCategoryId ?? product?.CategoryId;
+        if (!product || !categoryId) return [];
+
+        const { products } = await ProductsRepository.findAll({
+          categoryIds: [categoryId],
+          limit: limit + 1,
+          sort: 'newest',
+        });
+        return products
+          .filter((item) => item.Id !== id)
+          .slice(0, limit)
+          .map(toPlainProduct);
+      },
+      ['product-related-v1', String(id), String(limit)],
+      {
+        tags: [CACHE_TAGS.PRODUCTS],
+        revalidate: CACHE_REVALIDATE.PRODUCT_DETAIL,
+      },
+    )();
+  }
+
   // POST - Create product
   static async create(data: CreateProductDto): Promise<Product> {
     const pool = await getConnection();

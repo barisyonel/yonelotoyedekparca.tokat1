@@ -100,13 +100,3 @@ export function extractIdFromSlug(slug: string): number | null {
   return isNaN(id) ? null : id;
 }
 
-/**
- * URL'den kategori slug'ını çıkar (yeni format için)
- * Örnek: extractCategoryFromSlug("iveco-daily/sanziman-kovani-598") -> "iveco-daily"
- */
-export function extractCategoryFromSlug(slug: string): string | null {
-  if (!slug || !slug.includes('/')) return null;
-  const parts = slug.split('/');
-  return parts[0] || null;
-}
-

@@ -3,14 +3,12 @@
  * Yerel /public path → optimize delivery URL.
  * Yenilemek için: node scripts/upload-static-to-cloudinary.mjs
  */
-const CLOUD_NAME = "dhqdwiovd";
-
 const LOGO1 =
   "https://res.cloudinary.com/dhqdwiovd/image/upload/f_auto,q_auto/yonel-static/assets/logo1_png";
 const APP_ICON =
   "https://res.cloudinary.com/dhqdwiovd/image/upload/f_auto,q_auto/yonel-static/app-icon_png";
 
-export const CLOUDINARY_STATIC_ASSETS: Record<string, string> = {
+const CLOUDINARY_STATIC_ASSETS: Record<string, string> = {
   "/app-icon.png": APP_ICON,
   "/apple-touch-icon.png": "https://res.cloudinary.com/dhqdwiovd/image/upload/f_auto,q_auto/yonel-static/apple-touch-icon_png",
   // Yerelde bozuk placeholder'lardı
@@ -72,8 +70,4 @@ export function staticAsset(pathOrUrl: string): string {
   }
 
   return CLOUDINARY_STATIC_ASSETS[key] ?? pathOrUrl;
-}
-
-export function cloudinaryCloudName(): string {
-  return process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || CLOUD_NAME;
 }

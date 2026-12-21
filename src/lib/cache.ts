@@ -1,5 +1,3 @@
-import { unstable_cache } from 'next/cache';
-
 /**
  * Cache configuration for different data types
  * Next.js 14 Data Cache (unstable_cache)
@@ -21,25 +19,6 @@ export const CACHE_REVALIDATE = {
 } as const;
 
 /**
- * Wrapper for unstable_cache with default configurations
- */
-export function createCache<T extends (...args: unknown[]) => Promise<unknown>>(
-  fn: T,
-  {
-    tags,
-    revalidate,
-  }: {
-    tags: string[];
-    revalidate: number;
-  }
-): T {
-  return unstable_cache(fn, undefined, {
-    tags,
-    revalidate,
-  }) as T;
-}
-
-/**
  * Generate cache key from parameters
  */
 export function generateCacheKey(prefix: string, params: Record<string, unknown>): string {
@@ -59,11 +38,6 @@ export async function revalidateProducts() {
   revalidateTag(CACHE_TAGS.PRODUCTS);
 }
 
-export async function revalidateCategories() {
-  const { revalidateTag } = await import('next/cache');
-  revalidateTag(CACHE_TAGS.CATEGORIES);
-}
-
 export async function revalidateSliders() {
   const { revalidateTag } = await import('next/cache');
   revalidateTag(CACHE_TAGS.SLIDERS);
@@ -72,10 +46,5 @@ export async function revalidateSliders() {
 export async function revalidateHomeSliders() {
   const { revalidateTag } = await import('next/cache');
   revalidateTag(CACHE_TAGS.HOME_SLIDERS);
-}
-
-export async function revalidateProductDetail(productId: number) {
-  const { revalidateTag } = await import('next/cache');
-  revalidateTag(`${CACHE_TAGS.PRODUCT_DETAIL}-${productId}`);
 }
 

@@ -37,7 +37,7 @@ export default function ScrollToTop() {
         onClick={scrollToTop}
         sx={{
           position: 'fixed',
-          bottom: { xs: 96, md: 96 }, // WhatsApp butonunun üstünde (20px + 56px WhatsApp button + 20px gap)
+          bottom: { xs: 72, md: 96 }, // xs: sabit iletişim çubuğunun üstünde; md: WhatsApp butonunun üstünde
           right: { xs: 20, md: 20 },
           bgcolor: '#a80000',
           color: 'white',

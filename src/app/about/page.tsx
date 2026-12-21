@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Breadcrumb from '@/components/Breadcrumb';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
@@ -36,6 +37,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-hidden">
+      <div className="container mx-auto px-4">
+        <Breadcrumb items={[{ label: 'Hakkımızda' }]} />
+      </div>
       {/* Structured Data */}
       <script
         type="application/ld+json"

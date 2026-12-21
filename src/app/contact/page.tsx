@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { staticAsset } from '@/lib/cloudinaryAssets';
+import Breadcrumb from '@/components/Breadcrumb';
 
 export const metadata: Metadata = {
   title: 'İletişim | Yönel Oto Yedek Parça - Tokat',
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="min-h-screen py-16">
+      <div className="container mx-auto px-4">
+        <Breadcrumb items={[{ label: 'İletişim' }]} />
+      </div>
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"

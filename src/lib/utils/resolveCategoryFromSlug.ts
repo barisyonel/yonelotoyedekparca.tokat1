@@ -26,12 +26,12 @@ function resolveSubFilter(
   };
 }
 
-/** Sadece marka slug'ı — alt kategoriler varsa filtre yok (liste tüm ürünler veya alt seçilmeli) */
+/** Sadece marka slug'ı — alt kategorileri olan markada marka + tüm alt kategorilerin ürünleri listelenir */
 function resolveParentOnly(parent: PlainCategory): ResolvedCategory {
   if (hasSubCategories(parent)) {
     return {
       categoryId: undefined,
-      categoryIds: undefined,
+      categoryIds: [parent.Id, ...(parent.SubCategories ?? []).map((sub) => sub.Id)],
       activeCategory: null,
       parentCategory: parent,
     };

@@ -17,11 +17,6 @@ export async function setAuthCookie(token: string) {
   });
 }
 
-// Get auth cookie
-export async function getAuthCookie(): Promise<string | undefined> {
-  return (await cookies()).get(TOKEN_NAME)?.value;
-}
-
 // Delete auth cookie
 export async function deleteAuthCookie() {
   const isProd = process.env.NODE_ENV === 'production';
