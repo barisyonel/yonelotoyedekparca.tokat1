@@ -535,10 +535,10 @@ export default function Footer() {
               fontSize: { xs: '0.8125rem', md: '0.875rem' },
             }}
           >
-            Designed by{' '}
+            Medya:{' '}
             <Box
               component="a"
-              href="https://www.bariscanyonel.com"
+              href="https://bariscanyonel.com"
               target="_blank"
               rel="noopener noreferrer"
               sx={{
@@ -553,7 +553,7 @@ export default function Footer() {
                 },
               }}
             >
-              Barış Can Yönel
+              BCY DİJİTAL
             </Box>
           </Typography>
         </Box>

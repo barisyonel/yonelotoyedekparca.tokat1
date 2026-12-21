@@ -19,9 +19,8 @@ import Breadcrumb from '@/components/Breadcrumb';
 import OptimizedImage from '@/components/OptimizedImage';
 import { staticAsset } from '@/lib/cloudinaryAssets';
 
-// Force dynamic rendering
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+// ISR: ürün sayfası ilk istekte üretilir, 15 dk cache'lenir (CPU/DB yükünü azaltır)
+export const revalidate = 900;
 
 interface PageProps {
   params: {
@@ -43,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const product = await ProductsRepository.findById(productId);
+  const product = await ProductsRepository.findByIdCached(productId);
   if (!product) {
     return {
       title: 'Ürün Bulunamadı | Yönel Oto',
@@ -137,7 +136,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const product = await ProductsRepository.findById(productId);
+  const product = await ProductsRepository.findByIdCached(productId);
 
   if (!product) {
     notFound();

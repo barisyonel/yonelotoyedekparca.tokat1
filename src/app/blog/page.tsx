@@ -40,6 +40,20 @@ interface BlogPost {
 
 const blogPosts: BlogPost[] = [
   {
+    slug: 'tokat-web-tasarim-yonel-oto-sitesi-bcy-dijital',
+    title: 'Tokat Web Tasarım: Yönel Oto Yedek Parça Sitesini Nasıl Yaptık? Neden BCY DİJİTAL\'i Seçtik?',
+    excerpt:
+      'Tokat web tasarım arayanlar için Yönel Oto Yedek Parça sitesinin planlama, katalog, hız ve SEO sürecini; neden BCY DİJİTAL ile çalıştığımızı anlatıyoruz.',
+    content: '',
+    category: 'Web Tasarım',
+    tags: ['Tokat Web Tasarım', 'BCY DİJİTAL', 'Web Sitesi', 'SEO'],
+    author: 'Yönel Oto Uzman Ekibi',
+    date: '21 Aralık 2026',
+    readTime: '6 dk',
+    image: staticAsset('/assets/logo1.png'),
+    featured: false,
+  },
+  {
     slug: 'iveco-daily-yedek-parca-secimi-rehberi',
     title: 'İveco Daily Yedek Parça Seçimi: Orijinal mi Yan Sanayi mi? Uzman Rehberi',
     excerpt:

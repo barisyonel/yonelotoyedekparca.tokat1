@@ -36,40 +36,36 @@ async function fetchFeaturedIvecoForHome(): Promise<{
   if (process.env.NEXT_PHASE === 'phase-production-build') {
     return { products: [], total: 0 };
   }
-  try {
-    const categories = await CategoriesRepository.findAll();
-    const ivecoIds = collectIvecoCategoryIds(categories);
+  // Hata durumunda throw edilir: boş sonuç unstable_cache'e yazılmasın (çağıran taraf yakalar)
+  const categories = await CategoriesRepository.findAll();
+  const ivecoIds = collectIvecoCategoryIds(categories);
 
-    let result = { products: [] as Product[], total: 0 };
+  let result = { products: [] as Product[], total: 0 };
 
-    if (ivecoIds.length > 0) {
-      result = await ProductsRepository.findAll({
-        limit: 6,
-        categoryIds: ivecoIds,
-        sort: 'newest',
-      });
-    }
-
-    if (result.products.length === 0) {
-      result = await ProductsRepository.findAll({
-        limit: 6,
-        search: 'iveco',
-        sort: 'newest',
-      });
-    }
-
-    if (result.products.length === 0) {
-      result = await ProductsRepository.findAll({ limit: 6, sort: 'newest' });
-    }
-
-    return {
-      products: result.products.map(toPlainProduct),
-      total: result.total,
-    };
-  } catch (error) {
-    console.error('Featured products for home error:', error);
-    return { products: [], total: 0 };
+  if (ivecoIds.length > 0) {
+    result = await ProductsRepository.findAll({
+      limit: 6,
+      categoryIds: ivecoIds,
+      sort: 'newest',
+    });
   }
+
+  if (result.products.length === 0) {
+    result = await ProductsRepository.findAll({
+      limit: 6,
+      search: 'iveco',
+      sort: 'newest',
+    });
+  }
+
+  if (result.products.length === 0) {
+    result = await ProductsRepository.findAll({ limit: 6, sort: 'newest' });
+  }
+
+  return {
+    products: result.products.map(toPlainProduct),
+    total: result.total,
+  };
 }
 
 class ProductsRepository {
@@ -219,6 +215,21 @@ class ProductsRepository {
     return result.recordset[0] || null;
   }
 
+  // GET - Ürün detay sayfası için cache'li okuma (DB hatasında throw eder, hata cache'lenmez)
+  static async findByIdCached(id: number): Promise<PlainProduct | null> {
+    return unstable_cache(
+      async () => {
+        const product = await ProductsRepository.findById(id);
+        return product ? toPlainProduct(product) : null;
+      },
+      ['product-by-id-v1', String(id)],
+      {
+        tags: [CACHE_TAGS.PRODUCTS, `${CACHE_TAGS.PRODUCT_DETAIL}-${id}`],
+        revalidate: CACHE_REVALIDATE.PRODUCT_DETAIL,
+      },
+    )();
+  }
+
   // POST - Create product
   static async create(data: CreateProductDto): Promise<Product> {
     const pool = await getConnection();
@@ -289,7 +300,7 @@ class ProductsRepository {
 
   /** Ana sayfa — cache ile (her istekte DB'ye gitmez) */
   static async findFeaturedForHome(): Promise<{ products: PlainProduct[]; total: number }> {
-    return unstable_cache(fetchFeaturedIvecoForHome, ['home-featured-v3'], {
+    return unstable_cache(fetchFeaturedIvecoForHome, ['home-featured-v4'], {
       tags: [CACHE_TAGS.PRODUCTS],
       revalidate: CACHE_REVALIDATE.PRODUCTS,
     })();

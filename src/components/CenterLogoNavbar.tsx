@@ -237,14 +237,14 @@ export default function CenterLogoNavbar() {
                 </div>
 
                 <p className="mt-6 pt-4 border-t border-gray-100 text-center text-sm text-gray-500">
-                  Medya{' '}
+                  Medya:{' '}
                   <a
                     href="https://bariscanyonel.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-primary hover:text-red-800 hover:underline transition-colors"
                   >
-                    Barış Can Yönel
+                    BCY DİJİTAL
                   </a>
                 </p>
               </div>
