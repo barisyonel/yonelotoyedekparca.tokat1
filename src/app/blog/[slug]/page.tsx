@@ -31,6 +31,82 @@ interface BlogPost {
 }
 
 const blogPosts: Record<string, BlogPost> = {
+  'tokat-web-tasarim-yonel-oto-sitesi-bcy-dijital': {
+    slug: 'tokat-web-tasarim-yonel-oto-sitesi-bcy-dijital',
+    title: 'Tokat Web Tasarım: Yönel Oto Yedek Parça Sitesini Nasıl Yaptık? Neden BCY DİJİTAL\'i Seçtik?',
+    excerpt:
+      'Tokat web tasarım arayanlar için Yönel Oto Yedek Parça sitesinin planlama, katalog, hız ve SEO sürecini; neden BCY DİJİTAL ile çalıştığımızı anlatıyoruz.',
+    content: `# Tokat Web Tasarım: Yönel Oto Yedek Parça Sitesini Nasıl Yaptık?
+
+**Yönel Oto Yedek Parça** olarak İveco, Fiat Ducato, Foton, Karataş ve Mutlu Akü gibi markaların yedek parçalarını Tokat merkezden Türkiye geneline gönderiyoruz. Müşterilerimiz parça ararken artık önce internete bakıyor. Bu yüzden ürünlerimizi ve uzmanlığımızı dijitalde de göstermek istedik. Bu yazıda **Tokat web tasarım** ihtiyacı olan işletmeler için siteyi nasıl planladığımızı, nasıl yaptığımızı ve neden [BCY DİJİTAL](https://bariscanyonel.com) ile çalıştığımızı anlatıyoruz.
+
+## Neden Yeni Bir Web Sitesine İhtiyaç Duyduk?
+
+Yedek parça sektöründe müşteri genelde aracın modelini ve parça kodunu bilerek arar. Telefonda tek tek anlatmak hem bizim hem müşterimiz için zaman kaybıydı. Siteyle şunları hedefledik:
+
+- Ürün ve kategorileri düzenli bir katalogda göstermek
+- Tokat dışındaki müşterilerin de bize kolayca ulaşmasını sağlamak
+- Telefon ve WhatsApp üzerinden hızlı teklif almayı kolaylaştırmak
+- Google'da "Tokat yedek parça", "İveco Daily yedek parça" gibi aramalarda görünür olmak
+
+## Hedefimiz: Katalog ve WhatsApp ile Hızlı İletişim
+
+Sitemiz klasik bir online ödeme sitesi değil. Müşteri ürünü kategorilerden bulur, ürün sayfasından WhatsApp ile bize yazar ve fiyat ile stok bilgisini hemen alır. Yedek parçada uyumluluk çok önemli olduğu için bu yöntemi seçtik: parçayı göndermeden önce araç bilgisini birlikte doğruluyoruz.
+
+## Siteyi Nasıl Yaptık?
+
+### 1. Planlama ve Sayfa Yapısı
+Önce ziyaretçinin ne aradığını çıkardık. Ana sayfa, ürünler, kategoriler, hakkımızda, iletişim ve blog sayfalarını buna göre kurduk. Menüyü sade tuttuk, böylece ziyaretçi birkaç tıklamada aradığı ürüne ulaşıyor.
+
+### 2. Kategori ve Ürün Kataloğu
+Ürünler kategori ve alt kategorilere göre düzenlendi. Her ürünün kendi sayfası, görseli, açıklaması ve WhatsApp ile iletişim düğmesi var. Arama ve filtreleme sayesinde müşteri araç grubuna göre ürünleri daraltabiliyor.
+
+### 3. Kendi Yönetim Panelimiz
+Ürün, kategori ve slider görsellerini kod yazmadan güncelleyebileceğimiz bir yönetim paneli yapıldı. Yeni gelen bir parçayı kısa sürede siteye ekleyebiliyoruz.
+
+### 4. Hız ve Görseller
+Ürün görselleri bulut üzerinde saklanıyor ve cihaza uygun formatta sunuluyor. Sık açılan sayfalar önbelleğe alınıyor, böylece site mobil bağlantıda da hızlı açılıyor.
+
+### 5. SEO Altyapısı
+Temiz ve anlaşılır adresler, her sayfa için ayrı başlık ve açıklama, yapılandırılmış veri, site haritası ve görsel açıklama metinleri kullandık. Bu blog bölümü de aynı SEO çalışmasının parçası.
+
+### 6. Mobil Uyum
+Ziyaretçilerimizin büyük kısmı telefondan geliyor. Bu yüzden tasarımı önce mobilde düşündük; butonlar, menü ve iletişim alanları parmakla rahat kullanılacak şekilde hazırlandı.
+
+## Neden BCY DİJİTAL'i Tercih Ettik?
+
+Web sitesi yaptırırken hazır şablon ya da yalnızca "güzel görünen" bir tasarım istemedik. [BCY DİJİTAL](https://bariscanyonel.com) ile çalışmayı seçmemizin nedenleri şunlar:
+
+- **İşimizi dinlediler**: Yedek parça sektörüne uygun, kataloğu öne çıkaran bir yapı kurdular.
+- **Tasarım ve yazılım tek elde**: Tasarım, yönetim paneli, veritabanı ve SEO ayarları aynı ekipte olduğu için süreç hızlı ilerledi.
+- **Özel çözüm**: Sitemiz bize özel geliştirildi; ihtiyaç değiştikçe yeni özellik eklenebiliyor.
+- **Hız ve SEO odağı**: Sadece görünüm değil, sayfa hızı ve arama motoru görünürlüğü de projenin parçasıydı.
+- **Yayın sonrası destek**: Site yayına alındıktan sonra da güncelleme ve teknik konularda ulaşılabilir olmaları bizim için önemliydi.
+
+## Tokat'ta Web Tasarım Yaptırmak İsteyenlere Öneriler
+
+Siz de işletmeniz için web sitesi düşünüyorsanız şunlara dikkat edin:
+
+- Önce hedefinizi belirleyin: katalog mu, online satış mı, randevu mu?
+- Hazır şablon yerine işinize özel bir yapı isteyin.
+- Mobil uyumluluğu ve sayfa hızını mutlaka sorun.
+- SEO çalışmasının tasarımla birlikte yapılıp yapılmadığını öğrenin.
+- Siteyi kendiniz güncelleyebileceğiniz bir yönetim paneli isteyin.
+- Yayın sonrası destek ve bakım şartlarını baştan konuşun.
+
+## Sonuç
+
+Yönel Oto Yedek Parça sitesi, müşterilerimize daha kolay ulaşmamızı ve ürünlerimizi daha net göstermemizi sağladı. Tokat'ta web tasarım, yazılım veya dijital pazarlama desteği arıyorsanız [BCY DİJİTAL](https://bariscanyonel.com) ile iletişime geçebilirsiniz.
+
+Yedek parça ihtiyaçlarınız için [ürünlerimize göz atın](/urunler) veya [bize ulaşın](/iletisim).`,
+    category: 'Web Tasarım',
+    tags: ['Tokat Web Tasarım', 'BCY DİJİTAL', 'Web Sitesi', 'SEO'],
+    author: 'Yönel Oto Uzman Ekibi',
+    date: '21 Aralık 2026',
+    readTime: '6 dk',
+    image: staticAsset('/assets/logo1.png'),
+    featured: false,
+  },
   'iveco-daily-yedek-parca-secimi-rehberi': {
     slug: 'iveco-daily-yedek-parca-secimi-rehberi',
     title: 'İveco Daily Yedek Parça Seçimi: Orijinal mi Yan Sanayi mi? Uzman Rehberi',
@@ -1145,6 +1221,15 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                     
                     // Bold
                     html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+                    // Linkler: [metin](https://...) dış, [metin](/yol) iç bağlantı
+                    html = html.replace(
+                      /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,
+                      (_match: string, text: string, url: string) =>
+                        url.startsWith('http')
+                          ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`
+                          : `<a href="${url}">${text}</a>`,
+                    );
                     
                     // Liste itemleri
                     const lines = html.split('\n');

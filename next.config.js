@@ -80,9 +80,9 @@ const nextConfig = {
   staticPageGenerationTimeout: 120,
 
   experimental: {
-    // optimizeCss (critters) dev'de layout.css 404 / stilless sayfa üretebiliyor;
-    // yalnızca production build'de aç.
-    optimizeCss: process.env.NODE_ENV === 'production',
+    // optimizeCss (critters) build + render CPU'sunu artırıyor ve dev'de layout.css 404
+    // üretebiliyor; Vercel CPU/kota tasarrufu için kapalı.
+    optimizeCss: false,
     optimizePackageImports: ['@mui/material', '@mui/icons-material'],
     // Ensure heavy server-only packages (MSSQL/Tedious) stay external in RSC bundler
     serverComponentsExternalPackages: ['mssql', 'tedious'],

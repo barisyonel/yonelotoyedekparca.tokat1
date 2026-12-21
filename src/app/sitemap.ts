@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const blogPosts = [
+    'tokat-web-tasarim-yonel-oto-sitesi-bcy-dijital',
     'iveco-daily-yedek-parca-secimi-rehberi',
     'fiat-ducato-motor-bakimi-ipuclari',
     'foton-traktor-yedek-parca-temini',
