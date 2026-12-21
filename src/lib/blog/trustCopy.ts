@@ -3,17 +3,14 @@
  * Tecrübe: 45+ yıl (İveco grubu yedek parça odaklı).
  */
 
-/** "45+ yıllık tecrübe" kalıbı */
-export const BLOG_EXPERIENCE_LABEL = '45+ yıllık';
 /** "45+ yıldır ..." cümle başı */
 export const BLOG_EXPERIENCE_SINCE = '45+ yıldır';
 
 export const BLOG_SITE_URL = 'https://www.yonelotoyedekparca.com';
 
-export const BLOG_PHONE_DISPLAY = '0554 259 72 73';
-export const BLOG_PHONE_E164 = '+905542597273';
+const BLOG_PHONE_E164 = '+905542597273';
 
-export const BLOG_GEO = {
+const BLOG_GEO = {
   city: 'Tokat',
   region: 'TR-60',
   country: 'TR',

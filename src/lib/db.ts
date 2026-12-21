@@ -4,7 +4,7 @@ import sql from 'mssql';
 const isProductionBuild = process.env.NEXT_PHASE === 'phase-production-build';
 
 /** Vercel/Next build: static üretimde MSSQL'e bağlanma (15sn timeout loglarını önler) */
-export function isDatabaseSkippedAtBuild(): boolean {
+function isDatabaseSkippedAtBuild(): boolean {
   return isProductionBuild;
 }
 /** Vercel Hobby: serverless fonksiyon ~10s; bağlantı + sorgu için pay bırak */

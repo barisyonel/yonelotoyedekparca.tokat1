@@ -1,133 +1,35 @@
 # Yönel Oto Yedek Parça - Robots.txt
 # https://www.yonelotoyedekparca.com
 # İveco Daily (120-14, 85-12, 65-9, 50NC) - Foton, Karataş Traktör, Ducato Yedek Parça
-
-# ==============================================
-# GLOBAL RULES FOR ALL BOTS
-# ==============================================
+#
+# Not: Bir bot kendine özel User-agent grubu bulursa "*" grubunu OKUMAZ.
+# Bu yüzden Googlebot/Bingbot/Yandex için ayrı grup yok; hepsi aşağıdaki "*" kurallarını izler.
 
 User-agent: *
 Allow: /
-
-# Sitemap location (dynamic, auto-generated from database)
-Sitemap: https://www.yonelotoyedekparca.com/sitemap.xml
-
-# Crawl delay for optimal performance
 Crawl-delay: 1
 
-# ==============================================
-# DISALLOW - ADMIN & AUTH PAGES
-# ==============================================
-
-Disallow: /admin/
+# Yönetim, giriş ve API
 Disallow: /admin
-Disallow: /auth/
 Disallow: /auth
 Disallow: /api/
 
-# ==============================================
-# ALLOW - PUBLIC PAGES (SEO Important)
-# ==============================================
-
-# Main pages
-Allow: /
-Allow: /urunler
-Allow: /urunler/
-Allow: /hakkimizda
-Allow: /iletisim
-Allow: /blog
-Allow: /blog/
-
-# Category pages (slug-based URLs)
-Allow: /urunler/iveco
-Allow: /urunler/iveco/
-Allow: /urunler/foton-traktor
-Allow: /urunler/foton-traktor/
-Allow: /urunler/karatas-traktor
-Allow: /urunler/karatas-traktor/
-Allow: /urunler/fiat-ducato
-Allow: /urunler/fiat-ducato/
-Allow: /urunler/mutlu-aku
-Allow: /urunler/mutlu-aku/
-
-# Allow all hierarchical category URLs
-Allow: /urunler/*/*
-
-# Product detail pages
-Allow: /urunler/urun/
-Allow: /urunler/urun/*
-
-# ==============================================
-# DISALLOW - UTILITY PAGES
-# ==============================================
-
-# Avoid duplicate content from query parameters
-Disallow: /urunler?*
+# Tekrarlayan içerik / gereksiz tarama (arama, sıralama, filtre parametreleri)
+Disallow: /*?search=
+Disallow: /*&search=
+Disallow: /*?sort=
+Disallow: /*&sort=
+Disallow: /*?limit=
+Disallow: /*&limit=
+Disallow: /*?categoryId=
+Disallow: /*?subCategory=
 Disallow: /products?*
-Disallow: /*?categoryId=*
-Disallow: /*?subCategory=*
 
-# ==============================================
-# GOOGLE BOT SPECIFIC
-# ==============================================
-
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-# Allow important assets for Google PageSpeed
-Allow: /*.css
-Allow: /*.js
-Allow: /*.jpg
-Allow: /*.jpeg
-Allow: /*.png
-Allow: /*.webp
-Allow: /*.avif
-Allow: /*.svg
-Allow: /*.gif
-
-# ==============================================
-# GOOGLE IMAGE BOT
-# ==============================================
-
+# Görseller
 User-agent: Googlebot-Image
 Allow: /
-Allow: /assets/
-Allow: /images/
-Allow: /*.jpg
-Allow: /*.jpeg
-Allow: /*.png
-Allow: /*.webp
 
-# ==============================================
-# MOBILE GOOGLEBOT
-# ==============================================
-
-User-agent: Googlebot-Mobile
-Allow: /
-Crawl-delay: 1
-
-# ==============================================
-# BINGBOT
-# ==============================================
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-# ==============================================
-# YANDEX
-# ==============================================
-
-User-agent: Yandex
-Allow: /
-Crawl-delay: 2
-
-# ==============================================
-# BAD BOTS - BLOCK
-# ==============================================
-
-# Block malicious crawlers
+# Gereksiz yük oluşturan botlar
 User-agent: AhrefsBot
 Disallow: /
 
@@ -140,17 +42,11 @@ Disallow: /
 User-agent: DotBot
 Disallow: /
 
-# ==============================================
-# IMPORTANT SEO NOTES
-# ==============================================
+User-agent: Bytespider
+Disallow: /
 
-# New URL Structure (SEO Optimized):
-# ✅ /urunler                           → All products
-# ✅ /urunler/iveco                     → Main category
-# ✅ /urunler/iveco/120-14              → Subcategory (hierarchical)
-# ✅ /urunler/foton-traktor/254         → Subcategory with slug
-# ✅ /products/sanziman-kovani-598      → Product detail
+User-agent: PetalBot
+Disallow: /
 
-# Old URL Structure (Blocked for duplicate content):
-# ❌ /urunler?categoryId=55
-# ❌ /products?search=motor
+# Sitemap (veritabanından dinamik üretilir)
+Sitemap: https://www.yonelotoyedekparca.com/sitemap.xml

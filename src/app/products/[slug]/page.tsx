@@ -11,13 +11,14 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import VerifiedIcon from '@mui/icons-material/Verified';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import ProductsRepository from '@/lib/repositories/ProductsRepository';
 import { extractIdFromSlug, slugify, generateProductUrl } from '@/lib/utils/slugify';
 import { Metadata } from 'next';
 import Breadcrumb from '@/components/Breadcrumb';
 import OptimizedImage from '@/components/OptimizedImage';
 import { staticAsset } from '@/lib/cloudinaryAssets';
+import ProductCard from '@/app/products/ProductCard';
 
 // ISR: ürün sayfası ilk istekte üretilir, 15 dk cache'lenir (CPU/DB yükünü azaltır)
 export const revalidate = 900;
@@ -142,12 +143,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // SEO-friendly URL redirect
+  // SEO-friendly URL: eksik/eski slug → kalıcı (308) canonical adrese
   const expectedUrlPart = generateProductUrl(product);
 
   if (slugString !== expectedUrlPart) {
-    redirect(`/urunler/urun/${expectedUrlPart}`);
+    permanentRedirect(`/urunler/urun/${expectedUrlPart}`);
   }
+
+  const relatedProducts = await ProductsRepository.findRelatedCached(productId);
 
   // Canonical URL
   const canonicalUrl = `https://www.yonelotoyedekparca.com/urunler/urun/${expectedUrlPart}`;
@@ -193,64 +196,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
     },
   };
 
-  // Breadcrumb Schema
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Ana Sayfa',
-        item: 'https://www.yonelotoyedekparca.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Ürünler',
-        item: 'https://www.yonelotoyedekparca.com/urunler',
-      },
-      ...(product.CategoryName
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: product.CategoryName,
-              item: `https://www.yonelotoyedekparca.com/urunler/${slugify(product.CategoryName)}`,
-            },
-          ]
-        : []),
-      ...(product.SubCategoryName
-        ? [
-            {
-              '@type': 'ListItem',
-              position: product.CategoryName ? 4 : 3,
-              name: product.SubCategoryName,
-              item: `https://www.yonelotoyedekparca.com/urunler/${slugify(product.CategoryName!)}/${slugify(product.SubCategoryName)}`,
-            },
-          ]
-        : []),
-      {
-        '@type': 'ListItem',
-        position: product.CategoryName && product.SubCategoryName ? 5 : product.CategoryName ? 4 : 3,
-        name: product.Name,
-        item: canonicalUrl,
-      },
-    ],
-  };
-
   return (
     <>
       {/* JSON-LD Product Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-
-      {/* Breadcrumb Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -536,6 +487,26 @@ export default async function ProductDetailPage({ params }: PageProps) {
             Türkiye geneli kargo hizmetimizle yanınızdayız.
           </Typography>
         </Box>
+
+        {relatedProducts.length > 0 && (
+          <Box component="section" aria-labelledby="related-products-heading" sx={{ mt: 6 }}>
+            <Typography
+              id="related-products-heading"
+              variant="h5"
+              component="h2"
+              sx={{ fontWeight: 700, mb: 3, color: '#111827' }}
+            >
+              {product.SubCategoryName || product.CategoryName
+                ? `Benzer ${product.SubCategoryName || product.CategoryName} Yedek Parçalar`
+                : 'Benzer Ürünler'}
+            </Typography>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+              {relatedProducts.map((related) => (
+                <ProductCard key={related.Id} product={related} />
+              ))}
+            </div>
+          </Box>
+        )}
       </Container>
     </>
   );

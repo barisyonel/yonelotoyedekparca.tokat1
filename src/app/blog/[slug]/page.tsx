@@ -9,6 +9,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ShareIcon from '@mui/icons-material/Share';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 import { staticAsset } from '@/lib/cloudinaryAssets';
+import Breadcrumb from '@/components/Breadcrumb';
 import {
   BLOG_SITE_URL,
   BLOG_TRUST_SHORT,
@@ -1153,13 +1154,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       {/* Breadcrumb */}
       <section className="bg-white py-4 border-b">
         <div className="container mx-auto px-4">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Link href="/" className="hover:text-primary">Ana Sayfa</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-primary">Blog</Link>
-            <span>/</span>
-            <span className="text-primary font-semibold">{post.category}</span>
-          </div>
+          <Breadcrumb
+            items={[
+              { label: 'Blog', href: '/blog' },
+              { label: post.category },
+            ]}
+          />
         </div>
       </section>
 

@@ -6,17 +6,7 @@ import { verifyToken } from '@/lib/auth/auth';
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Trailing slash redirect - SEO için tutarlı URL yapısı
-  // Sadece root ve dosya uzantılı URL'ler hariç
-  if (
-    pathname.length > 1 &&
-    pathname.endsWith('/') &&
-    !pathname.match(/\.(html|xml|json|txt|ico|png|jpg|jpeg|gif|svg|webp|css|js)$/i)
-  ) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.slice(0, -1);
-    return NextResponse.redirect(url, 301);
-  }
+  // Not: trailing slash yönlendirmesi next.config.js (trailingSlash: false) ile yapılır.
 
   // /admin/* yollarını koru
   if (pathname.startsWith('/admin')) {
@@ -47,7 +37,7 @@ export async function middleware(request: NextRequest) {
 
   // /auth/login sayfasını kontrol et
   // Eğer zaten login olduysa /admin'e yönlendir
-  if (pathname.startsWith('/auth/login') || pathname.startsWith('/auth/register')) {
+  if (pathname.startsWith('/auth/login')) {
     const token = request.cookies.get('auth_token')?.value;
 
     if (token) {
@@ -61,17 +51,7 @@ export async function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Middleware'in hangi yollarda çalışacağını belirt
+// Middleware yalnızca admin ve giriş sayfalarında çalışır (diğer sayfalarda Edge isteği harcanmaz)
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - public files (images, etc.)
-     */
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js)).*)',
-  ],
+  matcher: ['/admin/:path*', '/auth/login'],
 };

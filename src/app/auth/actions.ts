@@ -114,43 +114,6 @@ export async function login(formData: FormData) {
   }
 }
 
-// POST - Register
-export async function register(formData: FormData) {
-  try {
-    const username = formData.get('username') as string;
-    const password = formData.get('password') as string;
-    const passwordRepeat = formData.get('passwordRepeat') as string;
-    const secretKey = formData.get('secretKey') as string;
-
-    // Validation
-    if (!username || !password || !passwordRepeat || !secretKey) {
-      return { success: false, error: 'Tüm alanlar zorunludur.' };
-    }
-
-    if (secretKey !== process.env.ADMIN_SECRET_KEY) {
-      return { success: false, error: 'Geçersiz secret key.' };
-    }
-
-    if (password !== passwordRepeat) {
-      return { success: false, error: 'Şifreler aynı olmalı.' };
-    }
-
-    // Check if username exists
-    const existing = await AdminsRepository.findByUsername(username);
-    if (existing) {
-      return { success: false, error: 'Bu kullanıcı adı zaten kullanılıyor.' };
-    }
-
-    // Create admin
-    await AdminsRepository.create({ Username: username, Password: password });
-
-    return { success: true, message: 'Admin başarıyla kaydedildi. Giriş yapabilirsiniz.' };
-  } catch (error) {
-    console.error('Register error:', error);
-    return { success: false, error: 'Kayıt olunamadı.' };
-  }
-}
-
 // POST - Logout
 export async function logout() {
   await deleteAuthCookie();

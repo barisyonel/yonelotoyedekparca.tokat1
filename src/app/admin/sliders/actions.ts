@@ -55,17 +55,6 @@ async function deleteFromCloudinary(publicId: string): Promise<void> {
   }
 }
 
-// GET - All slider images
-export async function getSliderImages() {
-  try {
-    const sliders = await SliderImagesRepository.findAll();
-    return { success: true, data: sliders };
-  } catch (error) {
-    console.error('Slider görselleri getirme hatası:', error);
-    return { success: false, error: 'Slider görselleri getirilemedi' };
-  }
-}
-
 // POST - Create slider image
 export async function createSliderImage(formData: FormData) {
   try {
